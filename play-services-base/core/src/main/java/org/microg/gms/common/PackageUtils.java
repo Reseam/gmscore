@@ -77,6 +77,9 @@ public class PackageUtils {
 
     public static boolean callerHasGooglePackagePermission(@NonNull Context context, GooglePackagePermission permission) {
         for (String packageCandidate : getCallingPackageCandidates(context)) {
+            if (PackageSpoofUtils.spoofedPackageHasPermission(context.getPackageManager(), packageCandidate, permission)) {
+                return true;
+            }
             String packageName = PackageSpoofUtils.spoofPackageName(
                     context.getPackageManager(),
                     packageCandidate

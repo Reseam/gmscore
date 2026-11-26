@@ -42,6 +42,22 @@ object PackageSpoofUtils {
     }
 
     /**
+     * Whether the package [packageName] declares to act as, its spoofed name with its spoofed
+     * signature, has [permission]. Another app installed under the spoofed name, such as a patched
+     * app mounted over the original, does not decide it.
+     */
+    @JvmStatic
+    fun spoofedPackageHasPermission(
+        packageManager: PackageManager,
+        packageName: String,
+        permission: GooglePackagePermission
+    ): Boolean {
+        val spoofedPackageName = getSpoofedPackageName(packageManager, packageName) ?: return false
+        val spoofedSignature = getSpoofedSignature(packageManager, packageName) ?: return false
+        return hasGooglePackagePermission(PackageAndCertHash(spoofedPackageName, SHA1, spoofedSignature), permission)
+    }
+
+    /**
      * Spoof the signature of a package, if a spoofed name is set.
      *
      * @param packageManager [PackageManager] used to get package information.
