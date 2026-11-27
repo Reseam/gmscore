@@ -22,6 +22,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.content.res.AssetManager
 import android.content.res.Resources
+import android.os.Build.VERSION.SDK_INT
 import android.view.LayoutInflater
 import java.io.File
 
@@ -61,7 +62,7 @@ class MapContext(private val context: Context) : ContextWrapper(context) {
 
     override fun getTheme(): Resources.Theme {
         return theme ?: resources.newTheme().also {
-            it.setTo(context.theme)
+            it.applyStyle(DEFAULT_THEME, true)
             theme = it
         }
     }
@@ -105,5 +106,11 @@ class MapContext(private val context: Context) : ContextWrapper(context) {
         }
 
         val TAG = "GmsMapContext"
+
+        private val DEFAULT_THEME = if (SDK_INT >= 29) {
+            android.R.style.Theme_DeviceDefault_DayNight
+        } else {
+            android.R.style.Theme_DeviceDefault_Light
+        }
     }
 }
