@@ -45,13 +45,18 @@ private val KNOWN_GOOGLE_APP_CERT_HASHES = listOf(
     "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
 )
 
+// SHA-1 hashes of the same certificates, the form a package's spoofed signature takes
+private val KNOWN_GOOGLE_APP_CERT_HASHES_SHA1 = listOf(
+    "24bb24c05e47e0aefa68a58a766179d9b613a600"
+)
+
 // This is a subset of permissions that we grant to apps signed with an official
 // Google apps certificate. Note that this has lower priority than the
 // KNOWN_GOOGLE_PACKAGES list, so if any app needs more permissions than this,
 // this can be handled through KNOWN_GOOGLE_PACKAGES.
 private val PERMISSIONS_APP = setOf(ACCOUNT, APP_CERT, AUTH, OWNER, PEOPLE, REPORTING, SAFETYNET)
 
-private const val SHA1 = "SHA1"
+internal const val SHA1 = "SHA1"
 private const val SHA256 = "SHA-256"
 
 data class PackageAndCertHash(val packageName: String, val algorithm: String, val certHash: String)
@@ -258,6 +263,7 @@ fun getGooglePackagePermissions(pkg: PackageAndCertHash): Set<GooglePackagePermi
     if (KNOWN_GOOGLE_PACKAGES.containsKey(pkg)) return KNOWN_GOOGLE_PACKAGES[pkg].orEmpty()
     if (pkg.algorithm == SHA256 && pkg.certHash in KNOWN_GOOGLE_PRIVILEGED_CERT_HASHES) return PERMISSIONS_PRIVILEGED
     if (pkg.algorithm == SHA256 && pkg.certHash in KNOWN_GOOGLE_APP_CERT_HASHES) return PERMISSIONS_APP
+    if (pkg.algorithm == SHA1 && pkg.certHash in KNOWN_GOOGLE_APP_CERT_HASHES_SHA1) return PERMISSIONS_APP
     return emptySet()
 }
 fun hasGooglePackagePermission(pkg: PackageAndCertHash, permission: GooglePackagePermission) = getGooglePackagePermissions(pkg).contains(permission)
