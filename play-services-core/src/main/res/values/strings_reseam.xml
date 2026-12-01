@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="update_notification_channel">Updates</string>
+    <string name="update_notification_title">Update available</string>
+    <string name="update_notification_text">Version <xliff:g example="0.3.19.252432-r1">%1$s</xliff:g> is ready. Tap to open the download page.</string>
+</resources>

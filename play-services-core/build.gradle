@@ -143,6 +143,7 @@ android {
         resValue "string", "package_id", "com.google.android.gms"
         resValue "string", "account_type", vendorGroupId
 
+        buildConfigField "String", "UPDATE_INDEX_URL", "\"${localProperties.get("update.indexUrl", "https://cdn.reseam.app/gmscore/gmscore.json")}\""
         buildConfigField "String", "SAFETYNET_KEY", "\"${localProperties.get("safetynet.key", "")}\""
         buildConfigField "String", "RECAPTCHA_SITE_KEY", "\"${localProperties.get("recaptcha.siteKey", "")}\""
         buildConfigField "String", "RECAPTCHA_SECRET", "\"${localProperties.get("recaptcha.secret", "")}\""

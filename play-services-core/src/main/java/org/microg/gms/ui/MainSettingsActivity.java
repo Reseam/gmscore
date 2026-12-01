@@ -18,6 +18,7 @@ import com.google.android.material.appbar.CollapsingToolbarLayout;
 
 import org.microg.gms.common.Constants;
 import org.microg.gms.ui.settings.SettingsProvider;
+import org.microg.gms.update.UpdateCheckKt;
 
 import static org.microg.gms.ui.UtilsKt.buildAlertDialog;
 import static org.microg.gms.ui.settings.SettingsProviderKt.getAllSettingsProviders;
@@ -50,6 +51,7 @@ public class MainSettingsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        UpdateCheckKt.scheduleUpdateCheck(this);
 
         Intent intent = getIntent();
         for (SettingsProvider settingsProvider : getAllSettingsProviders(this)) {
