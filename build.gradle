@@ -39,6 +39,8 @@ buildscript {
 
     ext.androidBuildVersionTools = '35.0.0'
 
+    ext.vendorGroupId = 'app.reseam'
+
     ext.androidMinSdk = 19
     ext.androidTargetSdk = 29
     ext.androidCompileSdk = 35
