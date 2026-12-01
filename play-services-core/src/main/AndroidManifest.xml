@@ -544,6 +544,14 @@
             android:process=":ui"
             android:theme="@style/Theme.App.Translucent" />
 
+        <receiver
+            android:name="org.microg.gms.ui.BatteryOptimizationReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="org.microg.gms.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+            </intent-filter>
+        </receiver>
+
         <activity android:name="org.microg.gms.ui.UnpackingRedirectActivity"
             android:excludeFromRecents="true"
             android:exported="true"
