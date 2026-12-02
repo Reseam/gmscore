@@ -23,3 +23,6 @@ release tag:
     chmod +x build/reseam
     build/reseam release manager dist --tag {{ tag }} --to s3://reseam-releases/gmscore --keep 2 --forge-release \
         --name "Reseam GmsCore" --author Reseam --download-url https://reseam.app/download/ --index gmscore.json
+    git push "https://x-access-token:$MIRROR_RELEASE_TOKEN@github.com/Reseam/gmscore.git" refs/tags/{{ tag }}
+    GITHUB_SERVER_URL=https://github.com GITHUB_API_URL=https://api.github.com RELEASE_TOKEN="$MIRROR_RELEASE_TOKEN" \
+        build/reseam release files dist --tag {{ tag }}
