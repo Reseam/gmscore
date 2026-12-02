@@ -170,7 +170,7 @@
     </style>
 
     <style name="GISBottomSheetStyle" parent="@style/Widget.Material3.BottomSheet.Modal">
-        <item name="backgroundTint">@android:color/white</item>
+        <item name="backgroundTint">?attr/colorSurfaceContainerLowest</item>
     </style>
 
     <style name="GISDescriptionStyle" parent="@style/TextAppearance.Material3.BodyMedium">
