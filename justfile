@@ -4,7 +4,7 @@ export GRADLE_OPTS := "-Xmx1g"
 gradle := "./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx3g"
 apksigner := env_var("ANDROID_HOME") / "build-tools/35.0.0/apksigner"
 apks := "play-services-core/build/outputs/apk"
-reseam_version := "1.1.0"
+reseam_version := "1.3.0"
 
 check:
     {{ gradle }} :play-services-core:assembleMapboxUserDebug
@@ -21,4 +21,5 @@ release tag:
     cd dist && sha256sum *.apk > SHA256SUMS
     curl -fsSL --create-dirs -o build/reseam https://cdn.reseam.app/engine/v{{ reseam_version }}/reseam-linux-x64
     chmod +x build/reseam
-    build/reseam release files dist --tag {{ tag }} --to s3://reseam-releases/gmscore --keep 2 --forge-release
+    build/reseam release manager dist --tag {{ tag }} --to s3://reseam-releases/gmscore --keep 2 --forge-release \
+        --name "Reseam GmsCore" --author Reseam --download-url https://reseam.app/download/ --index gmscore.json
